@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кинотеатр «Звёздный» — программа сеансов и учебное бронирование мест</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar__inner">
+      <span class="topbar__brand">Кинотеатр «Звёздный»</span>
+      <span class="topbar__meta">Москва · с 1998 года</span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="masthead__inner">
+      <p class="masthead__eyebrow">Программа сеансов · Зал на 24 места · Онлайн-бронирование</p>
+      <h1 class="masthead__title">
+        <span>Кинотеатр</span>
+        <em>«Звёздный»</em>
+      </h1>
+      <p class="masthead__lead">
+        Кино как искусство: два сеанса в один вечер, старый зал и билеты, которые
+        можно забронировать прямо здесь. Выберите сеанс, отметьте свободные места
+        на плане — и подтвердите учебную бронь.
+      </p>
+      <span class="masthead__stamp" aria-hidden="true">
+        <span>★</span>
+        <span>EST. 1998</span>
+        <span>★</span>
+      </span>
+    </div>
+  </header>
+
+  <div class="demo-notice">
+    Учебное демо: бронирования сохраняются только в этом браузере. Реальная бронь и оплата не оформляются.
+  </div>
+
+  <div class="messages-wrap">
+    <div id="storageWarning" class="message message--warning" hidden></div>
+    <div id="liveMessages" class="messages" role="status" aria-live="polite"></div>
+  </div>
+
+  <main>
+
+    <section class="section section--cream" aria-labelledby="sessions-title">
+      <div class="container">
+        <p class="section__eyebrow">01 — Программа</p>
+        <h2 id="sessions-title" class="section__title">Сеансы</h2>
+        <p class="section__lead">
+          Два сеанса в один день. Занятость мест на каждом сеансе разная —
+          выбирайте сеанс перед тем, как отмечать места.
+        </p>
+
+        <div class="sessions__list" id="sessionTabs" role="radiogroup" aria-labelledby="sessions-title"></div>
+
+        <div class="filters">
+          <h3 class="filters__title">Фильтры зала</h3>
+          <div class="filters__row">
+            <label class="field">
+              <span class="field__label">Ряд</span>
+              <select id="filterRow">
+                <option value="all">Все ряды</option>
+                <option value="1">Ряд 1</option>
+                <option value="2">Ряд 2</option>
+                <option value="3">Ряд 3</option>
+                <option value="4">Ряд 4</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field__label">Статус места</span>
+              <select id="filterStatus">
+                <option value="all">Все места</option>
+                <option value="free">Только свободные</option>
+                <option value="occupied">Только занятые</option>
+              </select>
+            </label>
+            <button type="button" id="resetFilters" class="btn btn--ghost">Сбросить фильтры</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark" aria-labelledby="hall-title">
+      <div class="container">
+        <p class="section__eyebrow section__eyebrow--light">02 — Зал</p>
+        <h2 id="hall-title" class="section__title section__title--light">План зала</h2>
+
+        <div class="board">
+          <div class="board__hall">
+            <div class="screen-label">Э&nbsp;К&nbsp;Р&nbsp;А&nbsp;Н</div>
+            <div class="seat-grid" id="seatMap" role="group" aria-label="Схема зала: 4 ряда по 6 мест"></div>
+            <ul class="legend">
+              <li><span class="legend__swatch seat--free" aria-hidden="true"></span>свободно</li>
+              <li><span class="legend__swatch seat--selected" aria-hidden="true"></span>выбрано</li>
+              <li><span class="legend__swatch seat--occupied" aria-hidden="true"></span>занято (недоступно)</li>
+            </ul>
+            <p class="board__hint">Выбор с клавиатуры — в разделе «Все места».</p>
+          </div>
+
+          <aside class="board__card" aria-labelledby="card-title">
+            <h3 id="card-title" class="card__title">Ваша бронь</h3>
+            <div id="cardBody"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--cream" aria-labelledby="seatlist-title">
+      <div class="container">
+        <p class="section__eyebrow">03 — Список</p>
+        <h2 id="seatlist-title" class="section__title">Все места</h2>
+        <p class="section__lead">
+          Тот же набор мест, что и на схеме. 
+        </p>
+
+        <ul class="seat-list" id="seatList"></ul>
+        <p class="empty" id="seatListEmpty" hidden>
+          По этим фильтрам мест не найдено. Попробуйте сбросить фильтры.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--dark" aria-labelledby="bookings-title">
+      <div class="container">
+        <p class="section__eyebrow section__eyebrow--light">04 — Билеты</p>
+        <h2 id="bookings-title" class="section__title section__title--light" tabindex="-1">Мои брони</h2>
+        <div id="bookingsBody"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <p class="footer__mark">Кинотеатр «Звёздный»</p>
+        <button type="button" id="resetDemo" class="btn btn--danger">Сбросить демо</button>
+      </div>
+      <div class="footer__stamp" aria-hidden="true">
+        <span>EST. 1998</span>
+        <span>★</span>
+        <span>МОСКВА</span>
+      </div>
+    </div>
+    <div class="footer__terms" aria-hidden="true">
+      <div class="footer__terms-inner">
+        <span>Pomogite</span>
+        <span>1920 mm</span>
+        <span>Eastman Color</span>
+        <span>DTS Digital</span>
+        <span>Кинотеатр · 24 места · маловато, лол</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="studentDialog" class="student-dialog" aria-labelledby="studentDialogTitle">
+    <div class="student-dialog__inner">
+      <h3 id="studentDialogTitle" class="student-dialog__title">Учебный билет</h3>
+      <p class="student-dialog__text">
+        Школьникам, студентам и учащимся — скидка <b>10%</b> на всю сумму брони.
+        Действует только в этом демо.
+      </p>
+      <div class="student-dialog__actions">
+        <button type="button" id="applyDiscount" class="btn btn--primary">Применить</button>
+        <button type="button" id="closeDiscountDialog" class="btn btn--ghost">Закрыть</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="sript.js" defer></script>
+</body>
+</html>
